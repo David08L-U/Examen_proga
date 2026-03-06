@@ -4,9 +4,9 @@ Actúa como un Backend Developer Senior experto en Dapper, SQL Server y Clean Ar
 
 <context>
 Proyecto: "FoodCampus" - Sistema de Delivery Universitario.
-Fase: Capa de Infraestructura (Infrastructure) y Capa de Aplicación/Dominio.
+Fase: Capa de Infraestructura (Infrastructure) y Capa de Aplicación.
 6. Interfaces de Repositorios y sus implementaciones.
-Ya tenemos nuestras Entidades, Modelos de Dapper y Mappers. Ahora necesitamos el código que abre la conexión hacia Somee.com y ejecuta los queries SQL.
+RESTRICCIÓN CRÍTICA: NO debes usar Dapper, ni Entity Framework, ni ninguna librería de terceros. Usa puramente ADO.NET clásico.
 </context>
 
 <task>
@@ -16,22 +16,18 @@ Genera las interfaces de los repositorios ('IRestauranteRepository', 'IPedidoRep
 <technical_requirements>
   <rule_set name="Reglas de Arquitectura Limpia">
     - Las Interfaces deben devolver y recibir Entidades de Dominio puras (ej. devolver 'IEnumerable<Restaurante>').
-    - Las Implementaciones deben utilizar los Mappers creados en el paso anterior para transformar entre Entidades y Modelos de Dapper internamente.
+    - Las Implementaciones deben utilizar los Mappers creados en el paso anterior para transformar entre Entidades y Modelos internamente.
   </rule_set>
 
-  <rule_set name="Conexión y Dapper (Infraestructura)">
-    - Utiliza 'Microsoft.Data.SqlClient' para la conexión a la base de datos ('SqlConnection').
+  <rule_set name="Conexión SIN librerías externas (ADO.NET Clásico)">
+    - Utiliza 'Microsoft.Data.SqlClient' para la conexión ('SqlConnection').
     - Inyecta la cadena de conexión (string) en el constructor de las implementaciones.
-    - Utiliza 'Dapper' para ejecutar las consultas SQL ('QueryAsync', 'ExecuteAsync', 'QueryFirstOrDefaultAsync').
+    - Utiliza estrictamente 'SqlCommand' y lee los datos usando un 'SqlDataReader' en un ciclo 'while (reader.Read())', mapeando las columnas manualmente a tus Modelos de base de datos.
   </rule_set>
   
   <rule_set name="Operaciones requeridas por repositorio">
-    - 'IRestauranteRepository':
-        1. Task<IEnumerable <<Restaurante>> GetAllAsync();
-        2. Task<int> AddAsync(Restaurante restaurante);
-    - 'IPedidoRepository':
-        1. Task<int> AddPedidoConDetalleAsync(Pedido pedido, IEnumerable<DetallePedido> detalles); (Debe usar una transacción de SQL o guardar el maestro y luego recuperar el SCOPE_IDENTITY() para los detalles).
-        2. Task<IEnumerable <Pedido> GetPedidosByUsuarioAsync(int idUsuario);
+    - 'IRestauranteRepository': GetAllAsync() y AddAsync().
+    - 'IPedidoRepository': AddPedidoConDetalleAsync() (Usa una SqlTransaction clásica) y GetPedidosByUsuarioAsync().
   </rule_set>
 </technical_requirements>
 

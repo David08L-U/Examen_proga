@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FoodCampus")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+695c825e517aa1379d22a2faf2da1ffa0ec3b22b")]
 [assembly: System.Reflection.AssemblyProductAttribute("FoodCampus")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FoodCampus")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -16,12 +16,12 @@ Crea clases estáticas con Métodos de Extensión (Extension Methods) que actúe
 <technical_requirements>
   <rule_set name="Mapeo Bidireccional (Extension Methods)">
     - Crea las clases estáticas 'RestauranteMapper', 'PedidoMapper' y 'DetallePedidoMapper'.
-    - Implementa un método 'ToDomain()' en cada clase que convierta el Modelo de Dapper (ej. RestauranteModel) hacia la Entidad pura (Restaurante).
-    - Implementa un método 'ToModel()' en cada clase que convierta de la Entidad pura hacia el Modelo de Dapper (muy útil para preparar los datos antes de un INSERT).
+    - Implementa un método 'ToDomain()' en cada clase que convierta el Modelo de base de datos (ej. RestauranteModel) hacia la Entidad pura (Restaurante).
+    - Implementa un método 'ToModel()' en cada clase que convierta de la Entidad pura hacia el Modelo de base de datos (muy útil para preparar los datos antes de un INSERT).
   </rule_set>
   
   <rule_set name="Integridad y Conversión de Tipos">
-    - Asegúrate de que los mappers manejen correctamente la conversión de tipos si es necesario (por ejemplo, si Dapper recupera un TimeSpan desde SQL, conviértelo limpiamente a TimeOnly para el Dominio).
+    - Asegúrate de que los mappers manejen correctamente la conversión de tipos si es necesario (por ejemplo, si SQL devuelve un TimeSpan, conviértelo limpiamente a TimeOnly para el Dominio).
     - Al mapear hacia el Dominio, se invocarán los validadores (la palabra clave 'field' que implementamos antes). El código del mapper debe simplemente instanciar la entidad e inyectar las propiedades.
   </rule_set>
 </technical_requirements>
